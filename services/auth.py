@@ -1,6 +1,8 @@
 #module for login & signup for employee and admin
 
 class AdminAuthentication:
+    def __init__(self,db):
+        self.db=db
     def adminLogin(self):
         pass
     

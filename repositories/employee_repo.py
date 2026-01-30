@@ -13,5 +13,22 @@ class EmployeeDB:
         values =email,
         cursor.execute(query,values)
         data = cursor.fetchone()
-        return data[0]    
-       
+        if data is not None:
+            return data[0]
+        else:
+            return   
+    
+    def getAllEmp(self):
+        query='select * from user where is_employee=%s' 
+        cursor.execute(query,(1,)) 
+        datas=cursor.fetchall()
+        return datas
+    def modifyEmptoMgr(self):
+        query='update user set is_manager=%s where id=%s'
+        values=(1,id)
+        cursor.execute(query,values)
+        connect.commit()
+        print(f'employee id with {id} promoted to manager.')
+        
+        
+         
