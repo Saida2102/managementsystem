@@ -4,6 +4,7 @@ from validation.email_validator import email_vali
 from validation.pass_validator import password_vali
 from getpass4 import getpass
 from utils.pass_hash import password_hasher,check_password
+from .manager_menu import managermainmenu
 
 #this object of employee repo
 emp_db = EmployeeDB()
@@ -51,9 +52,15 @@ def employeeLogin():
     print('employee login')
     email = input('Enter your email:')
     password = getpass('enter your password:')
-    hashed_pw = emp_auth.empLogin(email)
+    data = emp_auth.empLogin(email)
+    hashed_pw=data[3]
+    is_manager=data[5]
     if check_password(password,hashed_pw):
-        print('login successfull!!!!')
+        if is_manager==1:
+            print('manager login successfull!!!!')
+            managermainmenu(data[0])
+        else:
+            print('employee login successful')    
     else:
         print('login failed')
         

@@ -3,12 +3,20 @@ from dotenv import load_dotenv
 import os
 from services.auth import AdminAuthentication
 from repositories.employee_repo import EmployeeDB
+from repositories.manager_repo import ManagerDB
+from repositories.request_repo import RequestDB
+from services import admin_services
 
 emp_db=EmployeeDB()
-admin_auth=AdminAuthentication(emp_db)
+mgr_db=ManagerDB()
+req_db=RequestDB()
+admin_auth=AdminAuthentication(emp_db,mgr_db,req_db)
 
 
 load_dotenv()
+
+def adminWelcome():
+    print('welcome back admin')
 
 def adminMenu():
     print('welcome back admin')
@@ -17,10 +25,28 @@ def adminMenu():
 def adminLogin():
     password=getpass('Enter your password : ')
     if password==os.getenv('ADMIN_PW'):
+        adminWelcome()
         adminMainmenu()
     else:
         print('password is incorrect try to login again')  
-        adminLogin()  
+        adminLogin() 
+        
+        
+        
+def managerPromotion():
+    id=int(input('enter the employee id to promote to manager:'))
+    data=admin_auth.db.getEmp(id)
+    if data[5]==0:
+        if data is not None:
+            admin_auth.db.modifyEmptoMgr(id)
+            adminMainmenu()
+        else:
+            print(f'employee with id {id} is already a manager try with some other employee id')
+            managerPromotion()
+    else:
+            print(f'employee with id {id} is not present enter the id again') 
+            managerPromotion()       
+             
 def adminMainmenu():
     print('welcome back Admin')
     choice=int(input(''' press 1 for all employee
@@ -40,29 +66,35 @@ def adminMainmenu():
                   employee name :{emp_data[1]}
                   employee email :{emp_data[2]}
                   employee manager id :{emp_data[4]}''')
+        adminMainmenu()
+        
+            
     elif choice==2:
-        pass
+        mgr_datas=admin_auth.mgr_db.getAllMgr()
+        for mgr_data in mgr_datas:
+            print(f'''
+                  manager id :{mgr_data[0]}
+                  manager name :{mgr_data[1]}
+                  manager email :{mgr_data[2]}''')
+        adminMainmenu()
+            
     elif choice==3:
-        id=int(input('enter the employee id to promote to manager:'))
-        if id in [i[0] for i in admin_auth.db.createEmp()]:
-            admin_auth.db.modifyEmptoMgr()
-        else:
-            print(f'employee with id {id} is not present')    
+        managerPromotion()
+        
     elif choice==4:
         pass
     elif choice==5:
-        pass
+        admin_services.seeMgrReq(admin_auth)
+        adminMainmenu()
     elif choice==6:
         pass
     elif choice==7:
         pass
     elif choice==8:
-        pass
+        return
     else:
         print('enter the correct option')
         adminMainmenu()     
-    
-    
     
     
     

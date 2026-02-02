@@ -1,5 +1,8 @@
 from cli.employee_menu import employeeSignup,employeeLogin
 from cli.admin_menu import adminLogin
+from repositories.employee_repo import EmployeeDB
+
+emp_db=EmployeeDB()
 
 def menu():
     while True:
