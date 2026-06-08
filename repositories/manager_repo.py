@@ -7,7 +7,7 @@ class ManagerDB:
         data=cursor.fetchall()
         return data
     
-    def getEmp(self):
+    def getEmp(self,id):
         query='select * from user where mgr_id=%s'
         cursor.execute(query,(id,))
         datas=cursor.fetchall()

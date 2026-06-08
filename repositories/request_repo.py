@@ -18,5 +18,5 @@ class RequestDB:
         query='delete from mgr_req where req_id=%s'
         connection.cursor.execute(query,(id,))
         connection.connect.commit() 
-        print('request handle success')   
+         
         
